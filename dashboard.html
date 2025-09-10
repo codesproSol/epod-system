@@ -603,7 +603,7 @@
                         </div>
                     </div>
                     <div class="header">
-                        <div class="cancel_button" onclick="handleSideToggle()"><i class="fa fa-arrow-right"></i>
+                        <div class="cancel_button" onclick="closeSideToggle()"><i class="fa fa-arrow-right"></i>
                         </div>
                         <div class="track_id">XY-1234-LAG</div>
                         <div class="status intransit trackeron">
@@ -2187,6 +2187,12 @@
             }
             window.handleSideToggle = handleSideToggle;
 
+            closeSideToggle = () => {
+                epodDetails.classList.remove('show');
+                epodDashBoxes.forEach(b => b.classList.remove('active'));
+            }
+            window.closeSideToggle = closeSideToggle;
+
             function attachBoxEventListeners() {
                 epodDashBoxes = document.querySelectorAll('.epod_dash_box');
                 epodDashBoxes.forEach(b => b.classList.remove('active'));
@@ -2219,7 +2225,7 @@
                     $('#epodTable').DataTable().destroy();
                 }
                 dataTable = $('#epodTable').DataTable({
-                    responsive: true,
+                    responsive: false, // disable responsive since you want scrollbars
                     paging: true,
                     searching: true,
                     ordering: true,
@@ -2227,6 +2233,9 @@
                     dom: 'Bfrtip',
                     buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
                     columnDefs: [{ orderable: false, targets: 0 }],
+                    scrollX: true,   // 👈 horizontal scroll
+                    scrollY: '400px', // 👈 vertical scroll (set height)
+                    scrollCollapse: true
                 });
             }
 
@@ -2350,6 +2359,7 @@
                             filterEl.classList.add("active");
                         } else if (inTransitState === true) {
                             inTransitState = false;
+                            // inTransitState.innerhtml = ""
                         } else {
                             inTransitState = null;
                             filterEl.classList.remove("active");
