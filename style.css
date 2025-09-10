@@ -1430,7 +1430,7 @@ h3.light {
 }
 
 .collapse_button {
-  position: sticky;
+  /* position: sticky; */
   left: 100%;
   background: transparent;
   color: var(--primary-color);
@@ -1441,8 +1441,17 @@ h3.light {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  margin-bottom: -10px;
   opacity: 1;
+  float: left;
+}
+
+.fullscreen_map {
+  position: absolute;
+  right: 50px;
+  color: var(--primary-color);
+  background: rgb(255, 255, 255);
+  z-index: 9999;
+  padding: 5px;
 }
 
 .map_t.collapsed {
@@ -1450,6 +1459,26 @@ h3.light {
   overflow: hidden;
   transition: all 400ms ease-in-out;
   opacity: 0.2;
+}
+
+.map_t.expanded .fullscreen_map {
+  position: absolute;
+  right: 20px;
+  top: 50px;
+  z-index: 99999;
+}
+
+.map_t.expanded {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 99;
+  transition: all 400ms ease-in-out;
+  opacity: 1;
 }
 
 .media_p {
@@ -2324,14 +2353,29 @@ tr:hover {
   color: var(--primary-color);
 }
 
+.status_btn.arrival:hover {
+  background: var(--primary-color);
+  color: #fff;
+}
+
 .status_btn.completed {
   border-color: #28a745;
   color: #28a745;
 }
 
+.status_btn.completed:hover {
+  background: #28a745;
+  color: #fff;
+}
+
 .status_btn.start {
   border-color: #ff9800;
   color: #ff9800;
+}
+
+.status_btn.start:hover {
+  background: #ff9800;
+  color: #fff;
 }
 
 .status_info {
@@ -2449,5 +2493,23 @@ tr:hover {
 
 /* Style the dropdown options (browser-specific and often limited) */
 #clientFilter option {
+  padding: 10px;
+}
+
+.cpsl_disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  color: #ccc !important;
+  border-color: #ccc !important;
+  background: transparent !important;
+}
+.cpsl_disabled:hover {
+  background: transparent !important;
+  color: #ccc !important;
+  border-color: #ccc !important;
+  background: transparent !important;
+}
+
+.p-2 {
   padding: 10px;
 }

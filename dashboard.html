@@ -70,7 +70,8 @@
                     <div class="search_box">
 
                         <div class="search">
-                            <input type="search" placeholder="Search..." name="" id="searchInput">
+                            <input type="search" placeholder="Search by, BL, ContainerNo., clientName, truckNo " name=""
+                                id="searchInput">
                             <div class="search_icon" onclick="searchBoxes()">
                                 <i class="fa fa-search"></i>
                             </div>
@@ -98,7 +99,7 @@
 
                     </div>
                     <div class="filter_lists">
-                        <div class="header2 small"><i class="fa-light fa-filter"></i>Filters </div>
+                        <div class="header2 small"><i class="fa-light fa-filter"></i> / Filters </div>
                         <div class="filter_list">
                             <div class="list filter" data-filter="en route">
                                 <div class="toggle_switch">
@@ -113,7 +114,7 @@
                                 </div>
                             </div>
 
-                            <div class="list filter" data-filter="Completed">
+                            <div class="list filter" data-filter="In progress">
                                 <div class="toggle_switch">
                                     <span class="filter_text">In transit</span>
                                     <div class="toggle_ball"></div>
@@ -125,15 +126,13 @@
                                     <div class="toggle_ball"></div>
                                 </div>
                             </div>
-                            <div class="list filter" data-filter="In Progress">
+                            <div class="list filter" data-filter="Completeds">
                                 <div class="toggle_switch">
                                     <span class="filter_text">Completed</span>
                                     <div class="toggle_ball"></div>
                                 </div>
                             </div>
                             <div class="list filter">
-                                <!-- <div class="filter_icon"><i class="fas fa-user"></i></div> -->
-
                                 <select id="clientFilter" class="client-filter-dropdown">
                                     <option value="">All Clients</option>
                                 </select>
@@ -144,9 +143,14 @@
 
                     </div>
                     <div class="epod_content">
-                        <button class="collapse_button ">Collapse map</button>
+                        <!-- <div class="fullscreen_map">
+                            <i class="fa fa-expand"></i>
+                        </div> -->
+                        <button class="collapse_button">Collapse map</button>
                         <div class="map_t">
-
+                            <div class="fullscreen_map">
+                                <!-- <i class="fa fa-expand"></i> -->
+                            </div>
                             <div class="embed-map-responsive">
                                 <div class="embed-map-container"><iframe class="embed-map-frame" frameborder="0"
                                         scrolling="no" marginheight="0" marginwidth="0"
@@ -171,7 +175,7 @@
                                         overflow: hidden;
                                         background: none !important;
                                         width: 100%;
-                                        height: 200px;
+                                        height: 100%;
                                         position: absolute;
                                         top: 0;
                                         left: 0;
@@ -259,6 +263,10 @@
                                 </div>
                                 <div class="header">
                                     <div>
+                                        <p class="cl_title">Bl:</p>
+                                        <p class="bl_no">12345678</p>
+                                    </div>
+                                    <div>
                                         <p class="cl_title">Client Name:</p>
                                         <p class="cl_name">Adewale Yagi</p>
                                     </div>
@@ -287,7 +295,7 @@
                                 <div class="truck_img">
                                     <img src="img.png" alt="truckdetails">
                                 </div>
-                                <div class="bl_no" style="display: none;">BL-001234</div>
+
                             </div>
                             <div class="epod_dash_box">
                                 <div class="header">
@@ -300,8 +308,7 @@
                                 <div class="header">
                                     <div>
                                         <p class="cl_title">Client Name:</p>
-                                        <p class="cl_name">Akorede
-                                            ayouba</p>
+                                        <p class="cl_name">Akorede ayouba</p>
                                     </div>
                                     <div>
                                         <p class="cl_title">Container No:</p> <span
@@ -377,8 +384,7 @@
                                 <div class="header">
                                     <div>
                                         <p class="cl_title">Client Name:</p>
-                                        <p class="cl_name">james
-                                            falola</p>
+                                        <p class="cl_name">james falola</p>
                                     </div>
                                     <div>
                                         <p class="cl_title">Container No:</p> <span class="cont_value">jka235678</span>
@@ -441,7 +447,7 @@
                                 <div class="bl_no" style="display: none;">BL-006789</div>
                             </div>
                         </div>
-                        <div id="tableContainer" class="table-responsive">
+                        <div class="table-responsive p-2">
                             <table id="epodTable" class="display nowrap">
                                 <thead>
                                     <tr>
@@ -456,10 +462,134 @@
                                         <th>Destination</th>
                                     </tr>
                                 </thead>
-                                <tbody></tbody>
+                                <tbody>
+                                    <tr class="intransit" data-intransit="true">
+                                        <td>
+                                            <button type="button" class="btn-primary3"
+                                                onclick="handleSideToggle()">Details</button>
+                                        </td>
+                                        <td>Adewale Ayouba</td>
+                                        <td>12345678</td>
+                                        <td>BL-001234</td>
+                                        <td>XY-1234-LAG</td>
+                                        <td>
+                                            <div class="status enroute trackeron"
+                                                style="display:flex;align-items:center;gap:5px;">
+                                                <div></div>
+                                                <p>en route</p>
+                                            </div>
+                                        </td>
+                                        <td>06:15:00</td>
+                                        <td>3 days left</td>
+                                        <td>Ojodu Berger, Lagos Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                            Atque blanditiis, molestiae suscipit nobis asperiores tempore quia eveniet
+                                            optio culpa nihil expedita hic officiis ad ea possimus iste, dicta non
+                                            aperiam., Ikeja, Lagos, Lekki Phase 1, Lagos</td>
+                                    </tr>
+                                    <tr data-intransit="false">
+                                        <td>
+                                            <button type="button" class="btn-primary3"
+                                                onclick="handleSideToggle()">Details</button>
+                                        </td>
+                                        <td>Adewale Yagi</td>
+                                        <td>bk-12345678</td>
+                                        <td>BL-001234</td>
+                                        <td>XY-3454-LAG</td>
+                                        <td>
+                                            <div class="status enroute trackeron"
+                                                style="display:flex;align-items:center;gap:5px;">
+                                                <div></div>
+                                                <p>en route</p>
+                                            </div>
+                                        </td>
+                                        <td>06:15:00</td>
+                                        <td>3 days left</td>
+                                        <td>Egbeda, Ikeja, Lagos, Lekki Phase 1, Lagos</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn-primary3"
+                                                onclick="handleSideToggle()">Details</button>
+                                        </td>
+                                        <td>Akorede ayouba</td>
+                                        <td>cpl89845678</td>
+                                        <td>BL-005678</td>
+                                        <td>XY-5678-ABJ</td>
+                                        <td>
+                                            <div class="status arrived"
+                                                style="display:flex;align-items:center;gap:5px;">
+                                                <div></div>
+                                                <p>Arrived</p>
+                                            </div>
+                                        </td>
+                                        <td>08:45:00</td>
+                                        <td>0 days left</td>
+                                        <td>Garki, Abuja, Maitama, Abuja, Wuse 2, Abuja, Asokoro, Abuja</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn-primary3"
+                                                onclick="handleSideToggle()">Details</button>
+                                        </td>
+                                        <td>Berlin Gbenga</td>
+                                        <td>bgp345678</td>
+                                        <td>BL-009101</td>
+                                        <td>XY-9101-KAN</td>
+                                        <td>
+                                            <div class="status awaiting-takeoff"
+                                                style="display:flex;align-items:center;gap:5px;">
+                                                <div></div>
+                                                <p>Awaiting takeoff</p>
+                                            </div>
+                                        </td>
+                                        <td>09:10:00</td>
+                                        <td>Pending</td>
+                                        <td>Sabon Gari, Kano, Tarauni, Kano, Bompai, Kano</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn-primary3"
+                                                onclick="handleSideToggle()">Details</button>
+                                        </td>
+                                        <td>james falola</td>
+                                        <td>jka235678</td>
+                                        <td>BL-002345</td>
+                                        <td>XY-2345-PHC</td>
+                                        <td>
+                                            <div class="status Completed"
+                                                style="display:flex;align-items:center;gap:5px;">
+                                                <div></div>
+                                                <p>Completed</p>
+                                            </div>
+                                        </td>
+                                        <td>10:30:00</td>
+                                        <td>0 days left</td>
+                                        <td>Mile 3, Port Harcourt, GRA Phase 2, Port Harcourt, Rumuokoro, Port Harcourt
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn-primary3"
+                                                onclick="handleSideToggle()">Details</button>
+                                        </td>
+                                        <td>Chuwks Adama</td>
+                                        <td>opi9945678</td>
+                                        <td>BL-006789</td>
+                                        <td>XY-6789-KAD</td>
+                                        <td>
+                                            <div class="status trackeron intransit"
+                                                style="display:flex;align-items:center;gap:5px;">
+                                                <div></div>
+                                                <p>In transit</p>
+                                            </div>
+                                        </td>
+                                        <td>11:45:00</td>
+                                        <td>2 days left</td>
+                                        <td>Unguwan Rimi, Kaduna, Barnawa, Kaduna, Sabo, Kaduna, Tudun Wada, Kaduna</td>
+                                    </tr>
+                                </tbody>
                             </table>
                         </div>
-
                     </div>
                 </div>
                 <div class="epod_details">
@@ -526,7 +656,7 @@
                         <div id="shipment" class="tab">
                             <div class="title">Shipment Info</div>
                             <div class="status_controls">
-                                <button id="startTrip" class="status_btn start">Start Trip</button>
+                                <button id="startTrip" class="status_btn start cpsl_disabled">Start Trip</button>
                                 <button id="markArrival" class="status_btn arrival">Mark as Arrived</button>
                                 <button id="confirmArrival" class="status_btn arrival">Confirm Arrival</button>
                                 <button id="offloadCompleted" class="status_btn completed">Offload
@@ -1057,7 +1187,7 @@
 
 
 
-                                    <div class="stamp_wrapper">
+                                    <!-- <div class="stamp_wrapper">
                                         <div class="stamp_p s1" onclick="activateStamp(this)">
                                             <div class="title">Reciever Info (for loading)</div>
                                             <div class="sign1"></div>
@@ -1068,7 +1198,20 @@
                                             <div class="sign1"></div>
                                             <div class="stamp1"></div>
                                         </div>
+                                    </div> -->
+                                    <div class="stamp_wrapper">
+                                        <div class="stamp_p s1" onclick="activateStamp(this)">
+                                            <div class="title">Receiver Info (for loading)</div>
+                                            <div class="sign1"></div>
+                                            <div class="stamp1"></div>
+                                        </div>
+                                        <div class="stamp_p s2" onclick="activateStamp(this)">
+                                            <div class="title">Local Agent Info (for loading)</div>
+                                            <div class="sign2"></div>
+                                            <div class="stamp2"></div>
+                                        </div>
                                     </div>
+
 
                                     <div class="footer">
                                         <div class="fot1">
@@ -1110,7 +1253,7 @@
                                     <div class="op_msg">Are you sure you want to sign this document?</div>
 
                                     <div class="sign_opt">
-                                        <button onclick="handleSignSubmition()" type="submit">Yes</button>
+                                        <button onclick="handleSignSubmition()" type="button">Yes</button>
                                         <button class="no" onclick="handleCloseModal()" type="button">No</button>
                                     </div>
                                     <p class="sign_msg"></p>
@@ -2004,6 +2147,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const dataContainer = document.getElementById('dataContainer');
+            const tableContainer = document.querySelector('.table-responsive');
             const convertButton = document.getElementById('convertToTable');
             const convertButton2 = document.getElementById('convertToBoxes');
             const epodDetails = document.querySelector('.epod_cont main .epod_details');
@@ -2012,145 +2156,61 @@
             const filters = document.querySelectorAll(".list.filter");
             const clientFilterDropdown = document.getElementById("clientFilter");
 
-            // Table shell (inserted once)
-            const tableContainer = document.createElement('div');
-            tableContainer.id = 'tableContainer';
-            tableContainer.style.display = 'none';
-            tableContainer.innerHTML = `
-        <table id="epodTable" class="display nowrap" style="width:100%">
-            <thead>
-                <tr>
-                    <th>Action</th>
-                    <th>Client Name</th>
-                    <th>Container No</th>
-                    <th>BL No</th>
-                    <th>Track ID</th>
-                    <th>Status</th>
-                    <th>Time</th>
-                    <th>Day</th>
-                    <th>Destination</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>`;
-            dataContainer.parentNode.insertBefore(tableContainer, dataContainer.nextSibling);
-
             let epodDashBoxes = document.querySelectorAll('.epod_dash_box');
-            const originalHTML = dataContainer.innerHTML;
+            let originalHTML = dataContainer.innerHTML;
             let dataTable = null;
 
-            // Global filter state (shared by both views)
             let currentSearchQuery = "";
             let activeFilter = null;
-            let inTransitState = null;      // true / false / null
-            let activeClientFilter = null;  // string | null
+            let inTransitState = null;
+            let activeClientFilter = null;
 
-            // Map filter buttons to actual status text in the boxes/table
+            // Map filters to text status for comparison
             const filterStatusMap = {
                 "en route": "en route",
                 "Pending": "Awaiting takeoff",
-                "Completed": "Completed",
+                "Completeds": "Completed",
                 "Cancelled": "Arrived",
-                "In Progress": "In Progress"
+                "In progress": "In transit"
             };
 
-            /** ---------- Utilities ---------- **/
+            // ---------- Initial setup ----------
+            if (tableContainer) tableContainer.style.display = 'none';
+            if (dataContainer) dataContainer.style.display = 'grid';
+
+            // ---------- Utility functions ----------
             function handleSideToggle() {
                 epodDetails.classList.toggle('show');
-                epodDashBoxes.forEach((b) => b.classList.remove('active'));
-                loadingAnimation.classList.add('show');
-                setTimeout(() => loadingAnimation.classList.remove('show'), 1000);
+                epodDashBoxes.forEach(b => b.classList.remove('active'));
+                loadingAnimation?.classList.add('show');
+                setTimeout(() => loadingAnimation?.classList.remove('show'), 1000);
             }
-            // Expose for inline onclick
             window.handleSideToggle = handleSideToggle;
 
             function attachBoxEventListeners() {
                 epodDashBoxes = document.querySelectorAll('.epod_dash_box');
-                epodDashBoxes.forEach((b) => b.classList.remove('active'));
-                epodDashBoxes.forEach((box) => {
+                epodDashBoxes.forEach(b => b.classList.remove('active'));
+                epodDashBoxes.forEach(box => {
                     box.addEventListener('click', () => {
-                        epodDashBoxes.forEach((b) => b.classList.remove('active'));
+                        epodDashBoxes.forEach(b => b.classList.remove('active'));
                         box.classList.add('active');
                         epodDetails.classList.add('show');
                     });
                 });
             }
 
-            function attachTabEventListeners() {
-                const tabs = document.querySelectorAll(".epod_navlinks button");
-                const contents = document.querySelectorAll(".epod-tab_contents .tab");
-                tabs.forEach(tab => {
-                    tab.addEventListener("click", function () {
-                        tabs.forEach(t => t.classList.remove("current"));
-                        contents.forEach(content => content.classList.remove("active"));
-                        this.classList.add("current");
-                        document.querySelector(`.epod-tab_contents #${this.id}`)?.classList.add("active");
-                    });
-                });
-            }
-
-            function extractRows() {
-                const dashBoxes = dataContainer.querySelectorAll('.epod_dash_box');
-                return Array.from(dashBoxes).map(box => {
-                    const isInTransit = box.classList.contains('in-transit')
-                        || (box.dataset.intransit === "true");
-                    const statusText = box.querySelector('.status p')?.textContent.trim() || '';
-                    const statusClasses = Array.from(box.querySelector('.status')?.classList || []).join(' ');
-                    return {
-                        trackId: box.querySelector('.track_id')?.textContent.trim() || '',
-                        clientName: box.querySelector('.cl_name')?.textContent.trim() || '',
-                        containerNo: box.querySelector('.cont_value')?.textContent.trim() || '',
-                        blNo: box.querySelector('.bl_no')?.textContent.trim() || '',
-                        status: statusText,
-                        statusClasses,
-                        time: box.querySelector('.time')?.textContent.trim() || '',
-                        day: box.querySelector('.day')?.textContent.trim() || '',
-                        destinations: Array.from(box.querySelectorAll('.route'))
-                            .map(route => (route.querySelector('p') || route).textContent.trim())
-                            .join(', '),
-                        inTransit: isInTransit
-                    };
-                });
-            }
-
-            function populateTable() {
-                const tableBody = document.querySelector('#epodTable tbody');
-                const rows = extractRows();
-                tableBody.innerHTML = rows.map(row => `
-            <tr data-intransit="${row.inTransit}" data-route="${row.status.toLowerCase()}">
-                <td>
-                    <button type="button" class="btn-primary3" onclick="handleSideToggle()">Details</button>
-                </td>
-                <td>${row.clientName}</td>
-                <td>${row.containerNo}</td>
-                <td>${row.blNo}</td>
-                <td>${row.trackId}</td>
-                <td>
-                    <div class="${row.statusClasses}" style="display:flex;align-items:center;gap:5px;">
-                        <div></div><p>${row.status}</p>
-                    </div>
-                </td>
-                <td>${row.time}</td>
-                <td>${row.day}</td>
-                <td class="text-wrap">${row.destinations}</td>
-            </tr>
-        `).join('');
-            }
-
             function populateClientFilterDropdown() {
-                const clientNames = new Set();
-                const dashBoxes = document.querySelectorAll('.epod_dash_box');
-                dashBoxes.forEach(box => {
-                    const clientName = box.querySelector('.cl_name')?.textContent.trim();
-                    if (clientName) clientNames.add(clientName);
+                const clients = new Set();
+                document.querySelectorAll('#epodTable tbody tr').forEach(row => {
+                    const name = row.cells[1]?.textContent.trim();
+                    if (name) clients.add(name);
                 });
-
-                clientFilterDropdown.innerHTML = '<option value="">All Clients</option>';
-                clientNames.forEach(name => {
-                    const option = document.createElement('option');
-                    option.value = name;
-                    option.textContent = name;
-                    clientFilterDropdown.appendChild(option);
+                clientFilterDropdown.innerHTML = `<option value="">All Clients</option>`;
+                clients.forEach(client => {
+                    const opt = document.createElement('option');
+                    opt.value = client;
+                    opt.textContent = client;
+                    clientFilterDropdown.appendChild(opt);
                 });
             }
 
@@ -2164,210 +2224,163 @@
                     searching: true,
                     ordering: true,
                     pageLength: 10,
-                    footer: false,
                     dom: 'Bfrtip',
                     buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
                     columnDefs: [{ orderable: false, targets: 0 }],
                 });
             }
 
-            /** ---------- Centralized (re)apply logic ---------- **/
+            function normalizeTableRows() {
+                document.querySelectorAll("#epodTable tbody tr").forEach(row => {
+                    const statusText = (row.querySelector(".status p")?.textContent || "").trim().toLowerCase();
+                    const inTransit = row.getAttribute("data-intransit") === "true" ||
+                        statusText.includes("in transit");
+                    row.setAttribute("data-intransit", inTransit ? "true" : "false");
+                    row.setAttribute("data-status", statusText);
+                });
+            }
+
             function reapplyFilters() {
-                const isTableView = tableContainer.style.display === 'block';
+                const isTableView = tableContainer && tableContainer.style.display === 'block';
+                const query = (currentSearchQuery || "").toUpperCase();
 
                 if (isTableView && dataTable) {
-                    // Apply global search + custom filter (ext.search) via draw
-                    dataTable.search(currentSearchQuery);
-                    dataTable.draw(false); // false -> keep current paging
+                    dataTable.search(currentSearchQuery).draw(false);
                 } else {
-                    // Box view manual filtering
-                    const boxes = document.querySelectorAll(".epod_dash_box");
-                    const q = (currentSearchQuery || "").toUpperCase();
-
-                    boxes.forEach(box => {
+                    document.querySelectorAll(".epod_dash_box").forEach(box => {
                         const trackId = box.querySelector(".track_id")?.textContent.toUpperCase() || "";
                         const blNo = box.querySelector(".bl_no")?.textContent.toUpperCase() || "";
-                        const client = box.querySelector(".cl_name")?.textContent.trim();
-                        const status = (box.querySelector(".status p")?.textContent || "").trim();
+                        const client = box.querySelector(".cl_name")?.textContent.trim() || "";
+                        const containerNo = (box.querySelector(".cont_value")?.textContent || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+                        const status = (box.querySelector(".status p")?.textContent || "").trim().toLowerCase();
                         const inTrans = box.classList.contains("in-transit");
 
-                        const searchMatch = trackId.includes(q) || blNo.includes(q);
+                        const matchesSearch = trackId.includes(query) || blNo.includes(query) || client.toUpperCase().includes(query) || containerNo.includes(query);
+                        let matchesFilter = true;
 
-                        let filterMatch = true;
-                        if (activeFilter !== null) {
-                            const expected = (filterStatusMap[activeFilter] || activeFilter);
+                        if (activeFilter) {
+                            const expected = filterStatusMap[activeFilter]?.toLowerCase();
                             if (activeFilter === "en route") {
-                                filterMatch = (inTransitState !== null)
+                                matchesFilter = inTransitState !== null
                                     ? (status === expected && inTrans === inTransitState)
                                     : (status === expected);
                             } else {
-                                filterMatch = (status === expected);
+                                matchesFilter = status === expected;
                             }
                         }
-                        if (activeClientFilter) {
-                            filterMatch = filterMatch && (client === activeClientFilter);
-                        }
-                        box.style.display = (searchMatch && filterMatch) ? "block" : "none";
+
+                        if (activeClientFilter) matchesFilter = matchesFilter && (client === activeClientFilter);
+                        box.style.display = matchesSearch && matchesFilter ? "block" : "none";
                     });
                 }
             }
 
-            /** ---------- Register ONE DataTables custom filter ---------- **/
-            // Guard so we don't push multiple identical filters across page reloads/partials.
             if (!window.__epodTableFilterRegistered) {
                 $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-                    // Only apply to our table
-                    if (!settings.nTable || settings.nTable.id !== 'epodTable') return true;
+                    if (settings.nTable.id !== 'epodTable') return true;
+                    if (tableContainer.style.display !== 'block') return true;
 
-                    // If table view isn't visible, don't block anything (let box mode handle it)
-                    const isTableView = (document.getElementById('tableContainer')?.style.display === 'block');
-                    if (!isTableView) return true;
+                    const row = settings.aoData[dataIndex].nTr;
+                    const rowClient = (data[1] || '').trim().toLowerCase();
+                    const rowStatus = row.getAttribute("data-status") || '';
+                    const rowInTransit = row.getAttribute("data-intransit") === "true";
 
-                    // Access the actual <tr> for attributes
-                    const api = new $.fn.dataTable.Api(settings);
-                    const rowNode = api.row(dataIndex).node();
-                    if (!rowNode) return true;
-
-                    const rowStatus = (rowNode.getAttribute('data-route') || '').toLowerCase();
-                    const rowInTransit = (rowNode.getAttribute('data-intransit') === 'true');
-
-                    // DataTables `data` array is the visible columns; index 1 = Client Name (per our header)
-                    function normalizeText(text) {
-                        return text.replace(/\s+/g, ' ').trim().toLowerCase();
-                    }
-
-                    const rowClientName = normalizeText(data[1] || '');
-
-
-                    // Status filter
                     let statusMatch = true;
-                    if (activeFilter !== null) {
-                        const expectedStatus = ((filterStatusMap[activeFilter] || activeFilter) + '').toLowerCase();
+                    if (activeFilter) {
                         if (activeFilter === "en route") {
-                            if (inTransitState !== null) {
-                                statusMatch = (rowStatus === expectedStatus) && (rowInTransit === inTransitState);
-                            } else {
-                                statusMatch = (rowStatus === expectedStatus);
-                            }
+                            statusMatch = inTransitState !== null
+                                ? rowStatus.includes("en route") && rowInTransit === inTransitState
+                                : rowStatus.includes("en route");
                         } else {
-                            statusMatch = (rowStatus === expectedStatus);
+                            statusMatch = rowStatus.includes((filterStatusMap[activeFilter] || activeFilter).toLowerCase());
                         }
                     }
 
-                    // Client filter
                     let clientMatch = true;
-                    if (activeClientFilter) {
-                        clientMatch = (rowClientName === normalizeText(activeClientFilter));
-                        console.log('Row client:', rowClientName, '| Active filter:', activeClientFilter);
-
-                    }
+                    if (activeClientFilter) clientMatch = rowClient === activeClientFilter.toLowerCase();
 
                     return statusMatch && clientMatch;
                 });
-
                 window.__epodTableFilterRegistered = true;
             }
 
-            /** ---------- Events ---------- **/
-            // Search box (external)
-            searchInput.addEventListener("keyup", function () {
-                currentSearchQuery = this.value || "";
+            // ---------- Event listeners ----------
+            searchInput.addEventListener("keyup", () => {
+                currentSearchQuery = searchInput.value;
                 reapplyFilters();
             });
 
-            // Client dropdown
-            clientFilterDropdown.addEventListener("change", function () {
-                activeClientFilter = this.value || null;
+            clientFilterDropdown.addEventListener("change", () => {
+                activeClientFilter = clientFilterDropdown.value || null;
                 reapplyFilters();
             });
 
-            // Toggle: Boxes -> Table
-            convertButton.addEventListener('click', function () {
+            convertButton.addEventListener("click", () => {
                 dataContainer.style.display = 'none';
                 tableContainer.style.display = 'block';
-
-                populateTable();
                 initDataTable();
-
-                // Apply current search+filters immediately
                 reapplyFilters();
-
                 convertButton.disabled = true;
                 convertButton2.disabled = false;
             });
 
-            // Toggle: Table -> Boxes
-            convertButton2.addEventListener('click', function () {
-                dataContainer.style.display = 'grid';
+            convertButton2.addEventListener("click", () => {
                 tableContainer.style.display = 'none';
-
-                // Restore original boxes DOM
+                dataContainer.style.display = 'grid';
                 dataContainer.innerHTML = originalHTML;
                 attachBoxEventListeners();
-                attachTabEventListeners();
-
-                // Apply current search+filters to boxes
                 reapplyFilters();
-
                 convertButton.disabled = false;
                 convertButton2.disabled = true;
             });
 
-            // Status / In-Transit filters
+            // Handle filter toggles
             filters.forEach(filterEl => {
-                filterEl.addEventListener("click", function () {
-                    const selected = this.getAttribute("data-filter");
-                    const inTransitButton = document.querySelector(`[data-filter="Completed"]`);
-                    const enRouteButton = document.querySelector(`[data-filter="en route"]`);
-                    const inTransitButtonText = inTransitButton?.querySelector(".filter_text");
+                filterEl.addEventListener("click", () => {
+                    const selected = filterEl.getAttribute("data-filter");
 
-                    if (selected === "Completed") {
-                        // Completed button is used as a tri-state in-transit toggle for "en route"
+                    if (selected === "In progress") {
+                        // Sub-filter toggle logic under en route
                         if (activeFilter !== "en route") {
                             activeFilter = "en route";
-                            enRouteButton?.classList.add("active");
+                            document.querySelector('[data-filter="en route"]')?.classList.add("active");
                         }
                         if (inTransitState === null) {
                             inTransitState = true;
-                            this.classList.add("active");
-                            if (inTransitButtonText) inTransitButtonText.innerText = "In Transit";
+                            filterEl.classList.add("active");
                         } else if (inTransitState === true) {
                             inTransitState = false;
-                            if (inTransitButtonText) inTransitButtonText.innerText = "Not In Transit";
                         } else {
                             inTransitState = null;
-                            this.classList.remove("active");
-                            enRouteButton?.classList.remove("active");
+                            filterEl.classList.remove("active");
+                            document.querySelector('[data-filter="en route"]')?.classList.remove("active");
                             activeFilter = null;
-                            if (inTransitButtonText) inTransitButtonText.innerText = "In Transit";
                         }
                     } else {
+                        // Toggle any other filter independently
                         if (activeFilter === selected) {
-                            this.classList.remove("active");
+                            filterEl.classList.remove("active");
                             activeFilter = null;
                         } else {
-                            if (activeFilter !== null) {
-                                document.querySelector(`[data-filter="${activeFilter}"]`)?.classList.remove("active");
-                            }
-                            this.classList.add("active");
+                            document.querySelector(`[data-filter="${activeFilter}"]`)?.classList.remove("active");
+                            filterEl.classList.add("active");
                             activeFilter = selected;
                         }
                         inTransitState = null;
-                        inTransitButton?.classList.remove("active");
-                        if (inTransitButtonText) inTransitButtonText.innerText = "In Transit";
+                        document.querySelector('[data-filter="In progress"]')?.classList.remove("active");
                     }
-
                     reapplyFilters();
                 });
             });
 
-            /** ---------- Init ---------- **/
-            attachTabEventListeners();
+            // ---------- Init ----------
             attachBoxEventListeners();
             populateClientFilterDropdown();
-            reapplyFilters(); // apply defaults on load
+            normalizeTableRows();
+            reapplyFilters();
         });
     </script>
+
 
 
 
@@ -2509,358 +2522,226 @@
 
     <script>
 
-
-        // const handleSign = () => {
-        //     const signModal = document.querySelector('.sign_modal');
-        //     signModal.classList.add('showactb');
-
-        //     // Close modal when clicking outside the sign wrapper
-        //     signModal.addEventListener('click', function (event) {
-        //         if (!event.target.closest('.sign_wrapper')) {
-        //             signModal.classList.remove('showactb');
-        //         }
-        //     });
-        // }
-
-        // const handleSignSubmition = () => {
-        //     const signModal = document.querySelector('.sign_modal');
-        //     const signWrapper = document.querySelector('.sign_wrapper');
-        //     const submitButton = signWrapper.querySelector('button[type="submit"]');
-        //     const signMsg = document.querySelector('.sign_msg')
-
-        //     signWrapper.addEventListener('submit', (event) => {
-        //         event.preventDefault();
-        //         submitButton.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Signing...';
-        //         signMsg.innerHTML = 'Document signed successfully!';
-        //         setTimeout(() => {
-        //             signMsg.innerHTML = '';
-        //             signModal.classList.remove('showactb');
-        //             submitButton.innerHTML = 'Yes';
-        //         }, 2000); // Simulate a delay for signing process
-        //     });
-        // }
-
-
-        // const handleStamp = () => {
-        //     const StampModal = document.querySelector('.stamp_modal');
-        //     StampModal.classList.add('showactb');
-
-        //     // Close modal when clicking outside the Stamp wrapper
-        //     StampModal.addEventListener('click', function (event) {
-        //         if (!event.target.closest('.stamp_wrapper')) {
-        //             StampModal.classList.remove('showactb');
-        //         }
-        //     });
-        // }
-
         document.addEventListener("DOMContentLoaded", function () {
-            let selectedStampArea = null; // Track the clicked area for signing/stamping
-            const stampedAreas = new Map();
-            // Select all stamp areas
+            let selectedStampArea = null; // Track the clicked stamp area
             const stampAreas = document.querySelectorAll(".stamp_p");
             const signButton = document.querySelector(".bt1op");
             const stampButton = document.querySelector(".bt2op");
 
-            // Initially disable buttons
+            // Modal elements
+            const signModal = document.querySelector(".sign_modal");
+            const stampModal = document.querySelector(".stamp_modal");
+            const signMessage = document.querySelector(".sign_msg");
+            const stampMessage = document.querySelector(".stamp_msg");
+            const stampForm = document.querySelector("#stampForm");
+
+            // Disable action buttons by default
             signButton.disabled = true;
             stampButton.disabled = true;
 
+            // ==============================
+            // Utility: Remove active style
+            // ==============================
             const removeActiveStyles = () => {
                 stampAreas.forEach(area => area.classList.remove("active-sign-stamp"));
             };
 
-
-            // Activate buttons when a stamp area is clicked
+            // ==============================
+            // Area Selection
+            // ==============================
             stampAreas.forEach(area => {
                 area.addEventListener("click", function () {
-                    if (area.classList.contains("invalidstamp")) return false
+                    if (area.classList.contains("invalidstamp")) return;
                     removeActiveStyles();
-                    selectedStampArea = area; // Store the clicked area
+                    selectedStampArea = area;
                     area.classList.add("active-sign-stamp");
                     signButton.disabled = false;
                     stampButton.disabled = false;
                 });
             });
 
-            const handleAction = (type) => {
-                if (selectedStampArea) {
-                    const sign = selectedStampArea.querySelector(".sign1");
-                    const stamp = selectedStampArea.querySelector(".stamp1");
-
-                    if (type === "signed") sign.classList.add("done");
-                    if (type === "stamped") stamp.classList.add("done");
-
-                    if (sign.classList.contains("done") || stamp.classList.contains("done")) {
-                        signButton.disabled = true;
-                        stampButton.disabled = true;
-                    }
-
-
-
-                    // Check if both are done
-                    if (sign.classList.contains("done") && stamp.classList.contains("done")) {
-                        selectedStampArea.classList.add("invalidstamp");
-                        signButton.disabled = true;
-                        stampButton.disabled = true;
-                    }
-                }
-            };
-
-            stampButton.addEventListener("click", () => handleAction("stamped"));
-            signButton.addEventListener("click", () => handleAction("signed"));
-
-
-
-
-            // Handle opening Stamp Modal
-            stampButton.addEventListener("click", function () {
-                if (selectedStampArea) {
-                    document.querySelector(".stamp_modal").classList.add("showactb");
-                }
-            });
-
-            // Handle opening Sign Modal
-            signButton.addEventListener("click", function () {
-                if (selectedStampArea) {
-                    document.querySelector(".sign_modal").classList.add("showactb");
-                }
-            });
-
-            // Close Modals when clicking outside
-            document.querySelectorAll(".no").forEach(button => {
-                button.addEventListener("click", function () {
-                    document.querySelector(".stamp_modal").classList.remove("showactb");
-                    document.querySelector(".sign_modal").classList.remove("showactb");
-                });
-            });
-
-            // Handle Signing (No Page Refresh)
-            document.querySelector(".sign_wrapper").addEventListener("submit", function (event) {
-                event.preventDefault();
+            // ==============================
+            // Open Modals
+            // ==============================
+            function openSignModal() {
                 if (!selectedStampArea) return;
+                signModal.style.display = "flex";
+            }
 
-                const signElement = selectedStampArea.querySelector(".sign1");
-                signElement.innerHTML = "Administrator"; // Use actual signer name
+            function openStampModal() {
+                if (!selectedStampArea) return;
+                stampModal.style.display = "flex";
+            }
+
+            // ==============================
+            // Close All Modals
+            // ==============================
+            function handleCloseModal() {
+                signModal.style.display = "none";
+                stampModal.style.display = "none";
+                signMessage.textContent = "";
+                stampMessage.textContent = "";
+            }
+
+            // ==============================
+            // Apply Sign Logic
+            // ==============================
+            function applySign() {
+                const signElement = selectedStampArea.querySelector(".sign1, .sign2");
+                signElement.innerHTML = "Administrator";
                 signElement.style.fontFamily = "'Pacifico', cursive";
                 signElement.style.color = "blue";
                 signElement.style.fontSize = "14px";
+                signElement.classList.add("done");
+                signButton.disabled = true;
+                checkCompletion(selectedStampArea);
+            }
 
-                // Show success message
-                document.querySelector(".sign_msg").textContent = "Document signed successfully!";
-                document.querySelector(".sign_msg").style.color = "green";
+            // ==============================
+            // Apply Stamp Logic
+            // ==============================
+            function applyStamp() {
+                const stampElement = selectedStampArea.querySelector(".stamp1, .stamp2");
+                stampElement.innerHTML = generateStampSVG();
+                stampElement.classList.add("done");
 
-                // Hide modal after signing
-                setTimeout(() => {
-                    document.querySelector(".sign_modal").classList.remove("showactb");
-                    document.querySelector(".sign_msg").textContent = "";
-                }, 1500);
-            });
+                // Add current date and time
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString("en-GB").replace(/\//g, "-");
+                const time = now.toTimeString().slice(0, 5);
+                const dateText = stampElement.querySelector(".stampdate");
+                if (dateText) dateText.textContent = `${formattedDate} ${time}`;
 
-            // Handle Stamping (No Page Refresh)
-            document.querySelector("#stampForm").addEventListener("submit", function (e) {
+                stampButton.disabled = true;
+                checkCompletion(selectedStampArea);
+            }
+
+            // ==============================
+            // Handle Sign Confirmation
+            // ==============================
+            function handleSignSubmission(e) {
                 e.preventDefault();
-                if (!selectedStampArea) return;
-
-                // Load JSON Data
-                fetch("stamp.json")
-                    .then(response => response.json())
-                    .then(data => {
-                        let recordId = document.querySelector("input[name='record_id']").value;
-                        let userId = document.querySelector("input[name='user_id']").value;
-                        let record = data.find(item => item.record_id === recordId && item.user_id === userId);
-
-                        if (record) {
-                            record.status = "stamped"; // Update status
-
-                            console.log("Updated record:", record);
-
-                            // Add stamp to the selected area
-                            const stampElement = selectedStampArea.querySelector(".stamp1");
-                            const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
-  <defs>
-    <style>
-      :root {
-        --csl-color: #003399;
-        --csl-line-color: #003399;
-        --csl-text-color: #000000;
-      }
-      .outer-circle {
-        fill: none;
-        stroke: var(--csl-color);
-        stroke-width: 2;
-      }
-      .inner-circle {
-        fill: none;
-        stroke: var(--csl-color);
-        stroke-width: 2;
-      }
-      .inner-circle1 {
-        fill: none;
-        stroke: var(--csl-color);
-        stroke-width: 1;
-      }
-      .text-main {
-        font-family: Arial, sans-serif;
-        font-size: 40px;
-        font-weight: bold;
-        fill: var(--csl-text-color);
-        text-anchor: middle;
-      }
-      .text-secondary {
-        font-family: Arial, sans-serif;
-        font-size: 13px;
-        fill: var(--csl-text-color);
-        text-anchor: middle;
-        text-transform: uppercase;
-      }
-      .dotted-line {
-        fill: none;
-        stroke: var(--csl-color);
-        stroke-width: 2;
-        stroke-dasharray: 5 5;
-      }
-      .stampdate {
-        text-anchor: middle;
-        font-size: 20px;
-        font-weight: bold;
-        fill: var(--csl-text-color);
-      }
-      .lines {
-        stroke: var(--csl-line-color);
-        stroke-width: 1;
-      }
-      .dot {
-        fill: transparent;
-        stroke: var(--csl-color);
-      }
-    </style>
-    <path id="topTextPath" d="M 45,128 A 123,91 0 0,1 255,128" />
-    <path id="bottomTextPath" d="M 45,182 A 113,70 0 0,0 255,182" />
-  </defs>
-  <g>
-    <!-- Outer circle -->
-    <ellipse cx="150" cy="150" rx="140" ry="100" class="outer-circle" />
-    <!-- Inner circles -->
-    <ellipse cx="150" cy="150" rx="125" ry="85" class="inner-circle" />
-    <ellipse cx="150" cy="150" rx="138" ry="98" class="inner-circle1" />
-    <!-- Center text -->
-    <text x="150" y="145" class="text-main">PAID</text>
-    <!-- Curved upper text -->
-    <text class="text-secondary">
-      <textPath href="#topTextPath" startOffset="50%">CODESPRO STAMP</textPath>
-    </text>
-    <!-- Curved lower text -->
-    <text class="text-secondary">
-      <textPath href="#bottomTextPath" startOffset="50%">CODESPRO STAMP</textPath>
-    </text>
-    <!-- Horizontal lines -->
-    <line class="lines" x1="60" y1="150" x2="240" y2="150" />
-    <line class="lines" x1="80" y1="180" x2="220" y2="180" />
-    <!-- Date -->
-    <text class="stampdate" x="150" y="170" id="dateText">18-04-2024</text>
-    <!-- Dots inside the inner circle -->
-    <circle cx="40" cy="150" r="4" class="dot csl_stamp_color" />
-    <circle cx="40" cy="150" r="2.5" class="dot csl_stamp_color" />
-    <circle cx="41" cy="140" r="3.5" class="dot csl_stamp_color" />
-    <circle cx="41" cy="160" r="3.5" class="dot csl_stamp_color" />
-    
-
-
-    <circle cx="260" cy="150" r="4" class="dot csl_stamp_color" />
-   
-    <circle cx="260" cy="150" r="2.5" class="dot csl_stamp_color" />
-    <circle cx="259" cy="139" r="3.5" class="dot csl_stamp_color" />
-
-    <circle cx="260" cy="160" r="3.5" class="dot csl_stamp_color" />
- 
-  </g>
-</svg>
-`;
-                            stampElement.innerHTML = svgContent;
-
-                            const updateStampDate = () => {
-                                const dateText = selectedStampArea.querySelector(".stamp1 .stampdate");
-                                const now = new Date();
-
-                                if (dateText) {
-                                    const dateString = now.toLocaleDateString("en-GB").replace(/\//g, "-");
-                                    const hours = now.getHours().toString().padStart(2, '0');
-                                    const minutes = now.getMinutes().toString().padStart(2, '0');
-                                    dateText.textContent = `${dateString} ${hours}:${minutes}`;
-                                }
-                            };
-                            updateStampDate();
-
-
-                            selectedStampArea.classList.add("no-border");
-                            // Show success message
-                            document.querySelector(".stamp_msg").textContent = "Document stamped successfully!";
-                            document.querySelector(".stamp_msg").style.color = "green";
-
-                            // Hide modal after stamping
-                            setTimeout(() => {
-                                document.querySelector(".stamp_modal").classList.remove("showactb");
-                                document.querySelector(".stamp_msg").textContent = "";
-                            }, 1500);
-
-                        } else {
-                            document.querySelector(".stamp_msg").textContent = "Record not found.";
-                            document.querySelector(".stamp_msg").style.color = "red";
-                        }
-                    })
-                    .catch(() => {
-                        document.querySelector(".stamp_msg").textContent = "Error loading data.";
-                        document.querySelector(".stamp_msg").style.color = "red";
-                    });
-            });
-        });
-
-
-
-
-
-        document.querySelectorAll(".sign1, .stamp1").forEach(element => {
-            element.addEventListener("mouseenter", function () {
-                let deleteBtn = document.createElement("button");
-                deleteBtn.innerHTML = `<i class='fa fa-trash'></i>`;
-                deleteBtn.classList.add("delete-btn");
-                deleteBtn.onclick = function () {
-                    element.classList.remove("done");
-                    element.parentElement.classList.remove("invalidstamp");
-                    signButton.disabled = false;
-                    stampButton.disabled = false;
-                    deleteBtn.remove();
-                };
-                element.appendChild(deleteBtn);
-            });
-
-            element.addEventListener("mouseleave", function () {
-                let deleteBtn = element.querySelector(".delete-btn");
-                if (deleteBtn) deleteBtn.remove();
-            });
-        });
-
-
-
-
-
-        const handleStampSubmition = () => {
-            const StampModal = document.querySelector('.stamp_modal');
-            const StampWrapper = document.querySelector('.stamp_wrapper');
-            const submitButton = StampWrapper.querySelector('button[type="submit"]');
-            const StampMsg = document.querySelector('.stamp_msg')
-
-            StampWrapper.addEventListener('submit', (event) => {
-                event.preventDefault();
-                submitButton.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Stamping...';
-                StampMsg.innerHTML = 'Document Stamped successfully!';
+                signMessage.textContent = "Signing document...";
                 setTimeout(() => {
-                    StampMsg.innerHTML = '';
-                    StampModal.classList.remove('showactb');
-                    submitButton.innerHTML = 'Yes';
-                }, 2000); // Simulate a delay for Stamping process
+                    applySign();
+                    signMessage.textContent = "✅ Document signed!";
+                    setTimeout(handleCloseModal, 1500);
+                }, 1000);
+            }
+
+            // ==============================
+            // Handle Stamp Confirmation
+            // ==============================
+            if (stampForm) {
+                stampForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    stampMessage.textContent = "Stamping document...";
+                    setTimeout(() => {
+                        applyStamp();
+                        stampMessage.textContent = "✅ Document stamped!";
+                        setTimeout(handleCloseModal, 1500);
+                    }, 1000);
+                });
+            }
+
+            // ==============================
+            // Check Completion
+            // ==============================
+            function checkCompletion(area) {
+                const signElement = area.querySelector(".sign1, .sign2");
+                const stampElement = area.querySelector(".stamp1, .stamp2");
+                if (signElement.classList.contains("done") && stampElement.classList.contains("done")) {
+                    area.classList.add("invalidstamp");
+                }
+            }
+
+            // ==============================
+            // Stamp SVG Generator
+            // ==============================
+            function generateStampSVG() {
+                return `
+        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <defs>
+            <style>
+              :root {
+                --csl-color: #003399;
+                --csl-line-color: #003399;
+                --csl-text-color: #000000;
+              }
+              .outer-circle { fill: none; stroke: var(--csl-color); stroke-width: 2; }
+              .inner-circle { fill: none; stroke: var(--csl-color); stroke-width: 2; }
+              .inner-circle1 { fill: none; stroke: var(--csl-color); stroke-width: 1; }
+              .text-main { font-family: Arial, sans-serif; font-size: 40px; font-weight: bold; fill: var(--csl-text-color); text-anchor: middle; }
+              .text-secondary { font-family: Arial, sans-serif; font-size: 13px; fill: var(--csl-text-color); text-anchor: middle; text-transform: uppercase; }
+              .lines { stroke: var(--csl-line-color); stroke-width: 1; }
+              .stampdate { text-anchor: middle; font-size: 20px; font-weight: bold; fill: var(--csl-text-color); }
+              .dot { fill: transparent; stroke: var(--csl-color); }
+            </style>
+            <path id="topTextPath" d="M 45,128 A 123,91 0 0,1 255,128" />
+            <path id="bottomTextPath" d="M 45,182 A 113,70 0 0,0 255,182" />
+          </defs>
+          <g>
+            <ellipse cx="150" cy="150" rx="140" ry="100" class="outer-circle" />
+            <ellipse cx="150" cy="150" rx="125" ry="85" class="inner-circle" />
+            <ellipse cx="150" cy="150" rx="138" ry="98" class="inner-circle1" />
+            <text x="150" y="145" class="text-main">PAID</text>
+            <text class="text-secondary">
+              <textPath href="#topTextPath" startOffset="50%">CODESPRO STAMP</textPath>
+            </text>
+            <text class="text-secondary">
+              <textPath href="#bottomTextPath" startOffset="50%">CODESPRO STAMP</textPath>
+            </text>
+            <line class="lines" x1="60" y1="150" x2="240" y2="150" />
+            <line class="lines" x1="80" y1="180" x2="220" y2="180" />
+            <text class="stampdate" x="150" y="170">DATE</text>
+          </g>
+        </svg>`;
+            }
+
+            // ==============================
+            // Delete Sign or Stamp
+            // ==============================
+            document.querySelectorAll(".sign1, .sign2, .stamp1, .stamp2").forEach(element => {
+                element.addEventListener("mouseenter", function () {
+                    if (!element.querySelector(".delete-btn")) {
+                        let deleteBtn = document.createElement("button");
+                        deleteBtn.innerHTML = `<i class='fa fa-trash'></i>`;
+                        deleteBtn.classList.add("delete-btn");
+                        deleteBtn.onclick = function (e) {
+                            e.stopPropagation();
+                            element.innerHTML = "";
+                            element.classList.remove("done");
+                            element.parentElement.classList.remove("invalidstamp");
+                            signButton.disabled = false;
+                            stampButton.disabled = false;
+                        };
+                        element.appendChild(deleteBtn);
+                    }
+                });
+
+                element.addEventListener("mouseleave", function () {
+                    const deleteBtn = element.querySelector(".delete-btn");
+                    if (deleteBtn) deleteBtn.remove();
+                });
             });
-        }
+
+            // ==============================
+            // Event Listeners
+            // ==============================
+            signButton.addEventListener("click", openSignModal);
+            stampButton.addEventListener("click", openStampModal);
+            window.addEventListener("click", (e) => {
+                if (e.target === signModal || e.target === stampModal) handleCloseModal();
+            });
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") handleCloseModal();
+            });
+
+            // Expose sign handler to modal button
+            window.handleSignSubmition = handleSignSubmission;
+            window.handleCloseModal = handleCloseModal;
+        });
+
 
 
         const handleCloseModal = () => {
@@ -3533,6 +3414,19 @@
                 updateStatus(offloadBtn, offloadStatus, "Offload Completed", "Offload Completed");
             } else {
                 alert("You need to confirm arrival before marking offload completion.");
+            }
+        });
+
+
+        const fullscreen_map = document.querySelector('.fullscreen_map');
+        const map = document.querySelector('.map_t');
+
+        fullscreen_map.addEventListener('click', () => {
+            map.classList.toggle('expanded');
+            if (map.classList.contains('expanded')) {
+                fullscreen_map.innerHTML = `<i class="fa fa-compress"></i>`;
+            } else {
+                fullscreen_map.innerHTML = `<i class="fa fa-arrows-alt"></i>`;
             }
         });
     </script>
